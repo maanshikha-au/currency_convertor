@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Real-time Currency Converter</title>
+    <link rel="preconnect" href="https://api.frankfurter.app" crossorigin>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Currency Converter</h1>
+      <p class="subtitle">Convert in real time with live rates.</p>
+
+      <section class="card">
+        <div class="row">
+          <label for="from-amount">Amount</label>
+          <input id="from-amount" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal" autocomplete="off" />
+        </div>
+
+        <div class="row two-cols">
+          <div class="col">
+            <label for="from-currency">From</label>
+            <select id="from-currency"></select>
+          </div>
+          <div class="swap-btn-wrap">
+            <button id="swap" title="Swap currencies" aria-label="Swap currencies">⟷</button>
+          </div>
+          <div class="col">
+            <label for="to-currency">To</label>
+            <select id="to-currency"></select>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-main">
+            <span id="result-amount">—</span>
+          </div>
+          <div class="meta">
+            <span id="rate-info"></span>
+            <span id="error" class="error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Rates by <a href="https://www.frankfurter.app/" target="_blank" rel="noreferrer noopener">Frankfurter</a></span>
+      </footer>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
